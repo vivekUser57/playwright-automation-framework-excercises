@@ -26,28 +26,32 @@ pipeline {
                 deleteDir()
                 checkout scm
 
-                sh '''
-                    echo "📦 Installing dependencies..."
-                    npm ci --silent
-                    echo "✓ Dependencies installed"
+                bat '''
+                    echo Installing dependencies...
+                    call npm ci --silent
+                    if errorlevel 1 exit /b 1
+                    echo Dependencies installed
                 '''
             }
         }
 
         stage('Run API Tests') {
             steps {
-                sh '''
-                    npm run test:api
+                bat '''
+                    call npm run test:api
                 '''
             }
         }
 
         stage('Generate Rich Report & Metrics') {
             steps {
-                sh '''
-                    node scripts/generate-rich-report.js || true
-                    node scripts/collect-metrics.js || true
-                    node scripts/print-test-summary.js || true
+                bat '''
+                    node scripts/generate-rich-report.js
+                    if errorlevel 1 echo Rich report generation warning
+                    node scripts/collect-metrics.js
+                    if errorlevel 1 echo Metrics generation warning
+                    node scripts/print-test-summary.js
+                    if errorlevel 1 echo Test summary generation warning
                 '''
             }
         }
@@ -56,7 +60,7 @@ pipeline {
     post {
         always {
             publishHTML([
-                allowMissing: false,
+                allowMissing: true,
                 alwaysLinkToLastBuild: true,
                 keepAll: true,
                 reportDir: 'rich-report',
@@ -94,11 +98,11 @@ pipeline {
         }
 
         success {
-            sh 'node scripts/slack-notification.js "success" || true'
+            bat 'node scripts/slack-notification.js "success"'
         }
 
         failure {
-            sh 'node scripts/slack-notification.js "failure" || true'
+            bat 'node scripts/slack-notification.js "failure"'
         }
     }
 }
