@@ -12,7 +12,7 @@ pipeline {
         REPORT_TITLE = 'Automation Exercise — Test Report'
         RETRIES = '0'
         CI = 'true'
-        TEAMS_WEBHOOK_URL = credentials('teams-webhook-url')
+        SLACK_WEBHOOK_URL = credentials('slack-webhook-url')
     }
 
     stages {
