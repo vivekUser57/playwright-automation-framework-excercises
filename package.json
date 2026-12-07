@@ -4,7 +4,7 @@
   "description": "Page Object Model based UI automation framework for automationexercise.com built with Playwright + TypeScript.",
   "main": "index.js",
   "scripts": {
-    "pretest": "rimraf report test-results",
+    "pretest": "rimraf report rich-report test-results",
     "test": "playwright test",
     "test:html": "cross-env REPORT_TYPE=html playwright test",
     "test:allure": "cross-env REPORT_TYPE=allure playwright test",
@@ -15,7 +15,18 @@
     "report:allure:generate": "allure generate allure-results --clean -o allure-report",
     "report:allure:open": "allure open allure-report",
     "report:allure": "npm run report:allure:generate && npm run report:allure:open",
-    "clean": "rimraf report allure-results allure-report test-results"
+    "clean": "rimraf report rich-report allure-results allure-report test-results",
+    "typecheck": "tsc --noEmit",
+    "test:home": "playwright test --grep @home",
+    "test:login": "playwright test --grep @login",
+    "test:register": "playwright test --grep @register",
+    "test:product": "playwright test --grep @product",
+    "test:checkout": "playwright test --grep @checkout",
+    "test:regression": "playwright test --grep @regression",
+    "test:api": "playwright test --grep @api",
+    "baseline:update": "cross-env UPDATE_BASELINE=true WORKERS=1 playwright test --grep @api",
+    "report:rich": "node scripts/open-report.js",
+    "test:style": "playwright test --grep @style"
   },
   "keywords": [
     "playwright",
@@ -34,6 +45,7 @@
     "allure-commandline": "^2.43.0",
     "allure-playwright": "^3.10.2",
     "cross-env": "^10.1.0",
-    "rimraf": "^6.1.3"
+    "rimraf": "^6.1.3",
+    "typescript": "^6.0.3"
   }
 }

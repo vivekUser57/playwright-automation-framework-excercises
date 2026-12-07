@@ -17,3 +17,6 @@ node_modules/
 # Allure output
 /allure-results/
 /allure-report/
+
+# Rich HTML report
+/rich-report/

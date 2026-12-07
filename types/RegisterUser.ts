@@ -1,9 +1,13 @@
+/**
+ * Registration data for a new site account.
+ * Built by `RegisterUserFactory`.
+ */
 export interface RegisterUser {
-  // Signup
+  /** Signup mini-form */
   name: string;
   email: string;
 
-  // Account Information
+  /** Account Information section */
   title: string;
   password: string;
   day: string;
@@ -12,7 +16,7 @@ export interface RegisterUser {
   newsletter: boolean;
   offers: boolean;
 
-  // Address Information
+  /** Address Information section */
   firstName: string;
   lastName: string;
   company: string;

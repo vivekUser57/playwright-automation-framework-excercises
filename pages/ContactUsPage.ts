@@ -1,10 +1,9 @@
 import { Locator, Page } from "@playwright/test";
 import { BasePage } from "./BasePage";
-import { URLS } from "../config/urls";
 import { ContactUsDetails } from "../types/ContactUsDetails";
 
 /**
- * Contact Us page: form fields, file upload, submit and the confirmation banner.
+ * Contact Us page: form fields, file upload, submit and the success banner.
  */
 export class ContactUsPage extends BasePage {
   readonly contactUsLink: Locator;
@@ -16,6 +15,10 @@ export class ContactUsPage extends BasePage {
   readonly uploadFileInput: Locator;
   readonly submitButton: Locator;
   readonly successMessage: Locator;
+
+  /**
+   * Orange "Home" button rendered after a successful submission.
+   */
   readonly homeButton: Locator;
 
   constructor(page: Page) {
@@ -27,31 +30,29 @@ export class ContactUsPage extends BasePage {
     this.nameTextbox = page.getByRole("textbox", { name: "Name" });
     this.emailTextbox = page.locator("input[name='email']");
     this.subjectTextbox = page.getByRole("textbox", { name: "Subject" });
-    this.messageTextbox = page.getByRole("textbox", {
-      name: "Your Message Here",
-    });
+    this.messageTextbox = page.getByRole("textbox", { name: "Your Message Here" });
     this.uploadFileInput = page.locator("input[name='upload_file']");
     this.submitButton = page.locator("[name='submit']");
 
     this.successMessage = page
       .locator("div")
-      .filter({
-        hasText: "Success! Your details have been submitted successfully.",
-      })
+      .filter({ hasText: "Success! Your details have been submitted successfully." })
       .first();
-
-    // The big orange "Home" button rendered after a successful submission.
     this.homeButton = page.locator("a.btn-success", { hasText: "Home" });
   }
 
-  async navigate(): Promise<void> {
-    await super.navigate(URLS.CONTACT_US);
-  }
-
+  /**
+   * Clicks the navbar "Contact us" link.
+   */
   async openContactUs(): Promise<void> {
     await this.contactUsLink.click();
   }
 
+  /**
+   * Fills name, email, subject and message.
+   *
+   * @param details - Form data, usually from `ContactUsFactory`.
+   */
   async fillContactUsForm(details: ContactUsDetails): Promise<void> {
     await this.nameTextbox.waitFor({ state: "visible" });
     await this.nameTextbox.fill(details.name);
@@ -60,15 +61,26 @@ export class ContactUsPage extends BasePage {
     await this.messageTextbox.fill(details.message);
   }
 
+  /**
+   * Attaches a file to the upload input.
+   *
+   * @param filePath - Path relative to the project root.
+   */
   async uploadFile(filePath: string): Promise<void> {
-    // setInputFiles resolves after the file is attached — no arbitrary sleep needed.
     await this.uploadFileInput.setInputFiles(filePath);
   }
 
+  /**
+   * Clicks "Submit". The site fires a native confirm() dialog,
+   * so the test must register a dialog handler beforehand.
+   */
   async submitContactUs(): Promise<void> {
     await this.submitButton.click();
   }
 
+  /**
+   * Clicks the "Home" button shown after a successful submission.
+   */
   async clickHome(): Promise<void> {
     await this.homeButton.click();
   }

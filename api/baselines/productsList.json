@@ -1,0 +1,21 @@
+{
+  "description": "GET /api/productsList (API 1)",
+  "paths": {
+    "$.products[*].brand": "string",
+    "$.products[*].category.category": "string",
+    "$.products[*].category.usertype.usertype": "string",
+    "$.products[*].id": "number",
+    "$.products[*].name": "string",
+    "$.products[*].price": "string",
+    "$.responseCode": "number"
+  },
+  "values": {
+    "$.responseCode": 200,
+    "$.products[0].id": 1,
+    "$.products[0].name": "Blue Top",
+    "$.products[0].price": "Rs. 500",
+    "$.products[0].brand": "Polo",
+    "$.products[0].category.usertype.usertype": "Women",
+    "$.products[0].category.category": "Tops"
+  }
+}

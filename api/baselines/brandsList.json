@@ -1,0 +1,13 @@
+{
+  "description": "GET /api/brandsList (API 3)",
+  "paths": {
+    "$.brands[*].brand": "string",
+    "$.brands[*].id": "number",
+    "$.responseCode": "number"
+  },
+  "values": {
+    "$.responseCode": 200,
+    "$.brands[0].id": 1,
+    "$.brands[0].brand": "Polo"
+  }
+}

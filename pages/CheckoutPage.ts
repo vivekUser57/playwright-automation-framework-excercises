@@ -2,7 +2,7 @@ import { expect, Locator, Page } from "@playwright/test";
 import { BasePage } from "./BasePage";
 
 /**
- * Checkout step page: address review, order summary, comment box, Place Order.
+ * Checkout page: address review, order summary, comment box and "Place Order".
  */
 export class CheckoutPage extends BasePage {
   readonly addressDetailsHeading: Locator;
@@ -10,18 +10,16 @@ export class CheckoutPage extends BasePage {
   readonly commentTextArea: Locator;
   readonly placeOrderButton: Locator;
 
-  // Address blocks rendered by the site on the checkout page.
+  /**
+   * Address blocks rendered for the logged-in user.
+   */
   readonly deliveryAddressBlock: Locator;
   readonly billingAddressBlock: Locator;
 
   constructor(page: Page) {
     super(page);
-    this.addressDetailsHeading = page.getByRole("heading", {
-      name: "Address Details",
-    });
-    this.reviewOrderHeading = page.getByRole("heading", {
-      name: "Review Your Order",
-    });
+    this.addressDetailsHeading = page.getByRole("heading", { name: "Address Details" });
+    this.reviewOrderHeading = page.getByRole("heading", { name: "Review Your Order" });
     this.commentTextArea = page.locator('textarea[name="message"]');
     this.placeOrderButton = page.getByRole("link", { name: "Place Order" });
 
@@ -29,26 +27,40 @@ export class CheckoutPage extends BasePage {
     this.billingAddressBlock = page.locator("#address_invoice");
   }
 
-  /** Assert (not just wait for) both key sections of the checkout screen. */
+  /**
+   * Asserts both "Address Details" and "Review Your Order" sections are visible.
+   */
   async verifyAddressAndOrderVisible(): Promise<void> {
     await expect(this.addressDetailsHeading).toBeVisible();
     await expect(this.reviewOrderHeading).toBeVisible();
   }
 
+  /**
+   * Types a free-text comment for the order.
+   *
+   * @param comment - Comment text.
+   */
   async enterComment(comment: string): Promise<void> {
     await this.commentTextArea.fill(comment);
   }
 
+  /**
+   * Clicks "Place Order", which opens the payment page.
+   */
   async placeOrder(): Promise<void> {
     await this.placeOrderButton.click();
   }
 
-  /** Returns the trimmed text of the delivery address block (TC023). */
+  /**
+   * @returns The trimmed text of the delivery address block.
+   */
   async getDeliveryAddressText(): Promise<string> {
     return (await this.deliveryAddressBlock.innerText()).trim();
   }
 
-  /** Returns the trimmed text of the billing address block (TC023). */
+  /**
+   * @returns The trimmed text of the billing address block.
+   */
   async getBillingAddressText(): Promise<string> {
     return (await this.billingAddressBlock.innerText()).trim();
   }

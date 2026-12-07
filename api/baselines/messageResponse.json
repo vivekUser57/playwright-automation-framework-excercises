@@ -1,0 +1,8 @@
+{
+  "description": "Every endpoint that answers { responseCode, message } (API 2, 4, 6–13)",
+  "paths": {
+    "$.message": "string",
+    "$.responseCode": "number"
+  },
+  "values": {}
+}
